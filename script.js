@@ -1243,18 +1243,35 @@ class PathfinderApp {
 
   animateShortestPath(path, onComplete) {
     let index = 0;
+    
+    // Clear any existing heroes
+    document.querySelectorAll('.cell.hero').forEach(el => el.classList.remove('hero'));
+
     const pathTimer = setInterval(() => {
       if (index >= path.length) {
         clearInterval(pathTimer);
-        if (onComplete) onComplete();
+        // Clear hero class from the final node after a short delay
+        setTimeout(() => {
+          if (path.length > 0) {
+            path[path.length - 1].element.classList.remove('hero');
+          }
+          if (onComplete) onComplete();
+        }, 300);
         return;
       }
       const node = path[index];
       if (node.type !== 'start' && node.type !== 'target') {
         node.element.className = 'cell path';
       }
+      
+      // Move hero along
+      if (index > 0) {
+        path[index - 1].element.classList.remove('hero');
+      }
+      node.element.classList.add('hero');
+      
       index++;
-    }, 20);
+    }, 50); // 50ms per step is perfect for character movement
   }
 
   handleSimulationFailure() {
