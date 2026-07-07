@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathfinder X: Mission Nexus | AI Navigation Simulator</title>
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="A premium NASA-inspired, glassmorphic AI navigation simulator visualizing advanced graph, shortest path, and spanning tree algorithms in real-time.">
+  <meta name="keywords" content="Pathfinding, Visualizer, Dijkstra, A*, Bellman-Ford, BFS, DFS, Prim, Kruskal, MST, UI/UX, DSA">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for Star/Particle Background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- HUD Layout -->
+  <div class="hud-container">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="hud-header glass-card">
+      <div class="brand">
+        <div class="logo-glow"></div>
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <div class="title-group">
+          <h1>PATHFINDER X</h1>
+          <span class="subtitle">MISSION NEXUS // AI SIMULATOR</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="select-wrapper">
+          <label for="world-selector">WORLD PROFILE</label>
+          <select id="world-selector">
+            <option value="mars" selected>Mars (Canyons & Iron Rocks)</option>
+            <option value="moon">Moon (Craters & Regolith)</option>
+            <option value="alien">Alien Planet (Bioluminescent)</option>
+            <option value="frozen">Frozen Planet (Glaciers & Ice)</option>
+            <option value="volcanic">Volcanic Planet (Lava Fields)</option>
+            <option value="cyber">Cyber City (Neon Data Grid)</option>
+            <option value="space">Space Station (Metal & Hazard)</option>
+            <option value="forest">Forest Planet (Canopy & Rivers)</option>
+          </select>
+        </div>
+
+        <button id="theme-toggle" class="btn btn-icon" title="Toggle Theme (Dark/Light)">
+          <svg id="theme-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+
+        <button id="help-toggle" class="btn btn-icon" title="Keyboard Shortcuts & Legend">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        </button>
+
+        <button id="fullscreen-toggle" class="btn btn-icon" title="Toggle Fullscreen">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hud-main">
+      <!-- SIDEBAR CONTROLS -->
+      <aside class="hud-sidebar glass-card">
+        <!-- Algorithm Selection Section -->
+        <div class="sidebar-section">
+          <h3><span class="sec-number">01</span> ALGORITHM CONFIG</h3>
+          <div class="form-group">
+            <label for="algo-selector">CORE ALGORITHM</label>
+            <select id="algo-selector">
+              <optgroup label="Shortest Path Algorithms">
+                <option value="astar" selected>A* Search (Heuristic-Optimized)</option>
+                <option value="dijkstra">Dijkstra's Algorithm (Cost-Sensitive)</option>
+                <option value="bellmanford">Bellman-Ford (Relaxation Engine)</option>
+                <option value="bfs">Breadth-First Search (Wavefront)</option>
+                <option value="dfs">Depth-First Search (Deep Probe)</option>
+                <option value="bidirectional">Bidirectional BFS (Dual Waves)</option>
+              </optgroup>
+              <optgroup label="Minimum Spanning Trees">
+                <option value="prim">Prim's MST Visualizer</option>
+                <option value="kruskal">Kruskal's MST Visualizer (Union-Find)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group h-selector-group" id="heuristic-container">
+            <label for="heuristic-selector">HEURISTIC DISTANCE</label>
+            <select id="heuristic-selector">
+              <option value="manhattan">Manhattan Distance (Grid L1)</option>
+              <option value="euclidean">Euclidean Distance (Straight Line L2)</option>
+              <option value="chebyshev">Chebyshev Distance (8-Way Diagonal)</option>
+              <option value="octile">Octile Distance (Diagonal Grid)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Simulation Speed & Controls -->
+        <div class="sidebar-section">
+          <h3><span class="sec-number">02</span> SIMULATION CONTROLS</h3>
+          
+          <div class="control-grid">
+            <button id="visualize-btn" class="btn btn-primary btn-glow">
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              RUN SIMULATION
+            </button>
+            <button id="pause-resume-btn" class="btn btn-secondary" disabled>
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              PAUSE
+            </button>
+            <button id="step-btn" class="btn btn-secondary" disabled title="Execute Step-by-Step">
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+              STEP
+            </button>
+            <button id="replay-btn" class="btn btn-secondary" disabled>
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              REPLAY
+            </button>
+          </div>
+
+          <div class="form-group speed-slider-container">
+            <div class="slider-header">
+              <label for="speed-slider">TICK INTERVAL (SPEED)</label>
+              <span id="speed-value" class="telemetry-value">30ms</span>
+            </div>
+            <input type="range" id="speed-slider" min="1" max="200" value="30">
+            <div class="slider-labels">
+              <span>Fast (1ms)</span>
+              <span>Slow (200ms)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terrain Painter / Grid Manipulator -->
+        <div class="sidebar-section">
+          <h3><span class="sec-number">03</span> CONSOLE MANIPULATOR</h3>
+          
+          <div class="paint-selectors">
+            <button class="paint-btn active" data-paint="wall" title="Solid impassable barrier">
+              <span class="paint-dot wall"></span> Obstacle (Wall)
+            </button>
+            <button class="paint-btn" data-paint="weight-rock" title="High navigation cost (2x)">
+              <span class="paint-dot weight-rock"></span> Rock (Cost: 2)
+            </button>
+            <button class="paint-btn" data-paint="weight-mountain" title="Very high navigation cost (5x)">
+              <span class="paint-dot weight-mountain"></span> Mountain (Cost: 5)
+            </button>
+            <button class="paint-btn" data-paint="weight-lava" title="Extremely high danger cost (15x)">
+              <span class="paint-dot weight-lava"></span> Lava (Cost: 15)
+            </button>
+            <button class="paint-btn" data-paint="portal" title="Place teleport nodes (warp between portals)">
+              <span class="paint-dot portal"></span> Warp Portal
+            </button>
+            <button class="paint-btn" data-paint="blackhole" title="Black hole node (blocks search)">
+              <span class="paint-dot blackhole"></span> Black Hole
+            </button>
+            <button class="paint-btn" data-paint="erase" title="Erase mode">
+              <svg class="paint-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16l8-8 8 8-3 3M12 11l4 4"/></svg> Eraser
+            </button>
+          </div>
+
+          <div class="grid-actions">
+            <button id="clear-board-btn" class="btn btn-danger-outline">
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+              CLEAR BOARD
+            </button>
+            <button id="clear-path-btn" class="btn btn-secondary-outline">
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              CLEAR PATH
+            </button>
+            <button id="maze-btn" class="btn btn-purple-outline">
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              GENERATE WORLD
+            </button>
+            <button id="undo-btn" class="btn btn-secondary-outline" disabled>
+              <svg class="btn-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+              UNDO
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="sidebar-section">
+          <h3><span class="sec-number">04</span> MODE MODULE</h3>
+          <div class="mode-toggles">
+            <button id="mode-sandbox" class="mode-btn active">SANDBOX CONSOLE</button>
+            <button id="mode-comparison" class="mode-btn">NEXUS COMPARATOR</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN DISPLAY AREAL -->
+      <main class="hud-center-stage">
+        <!-- SANDBOX GRID CONTAINER -->
+        <div id="sandbox-stage" class="stage active">
+          <div class="stage-header">
+            <div class="stage-tag"><span class="pulse-indicator"></span> SANDBOX SIMULATOR ACTIVE</div>
+            <div class="grid-dimensions" id="grid-dimensions-display">Grid: 25 x 50</div>
+          </div>
+          <div class="grid-border-wrapper">
+            <div id="grid-container" class="grid-canvas">
+              <!-- Grid generated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPARISON STAGE CONTAINER -->
+        <div id="comparison-stage" class="stage">
+          <div class="stage-header">
+            <div class="stage-tag"><span class="pulse-indicator pulse-cyan"></span> COMPARISON MODULE ACTIVE (BFS vs DFS vs Dijkstra vs A*)</div>
+            <button id="run-comparison-btn" class="btn btn-primary btn-glow">RUN COMPARISON</button>
+          </div>
+
+          <div class="comparison-grid-layout">
+            <!-- Grid 1 (A*) -->
+            <div class="mini-grid-container glass-card" id="comp-card-astar">
+              <div class="mini-grid-header">
+                <span>A* Search</span>
+                <span class="mini-grid-status" id="astar-comp-status">Idle</span>
+              </div>
+              <div class="mini-grid-border">
+                <div id="comp-grid-astar" class="mini-grid"></div>
+              </div>
+              <div class="mini-grid-telemetry">
+                <div>Time: <span id="astar-comp-time">0 ms</span></div>
+                <div>Visited: <span id="astar-comp-visited">0</span></div>
+                <div>Cost: <span id="astar-comp-cost">0</span></div>
+              </div>
+            </div>
+
+            <!-- Grid 2 (Dijkstra) -->
+            <div class="mini-grid-container glass-card" id="comp-card-dijkstra">
+              <div class="mini-grid-header">
+                <span>Dijkstra's Algorithm</span>
+                <span class="mini-grid-status" id="dijkstra-comp-status">Idle</span>
+              </div>
+              <div class="mini-grid-border">
+                <div id="comp-grid-dijkstra" class="mini-grid"></div>
+              </div>
+              <div class="mini-grid-telemetry">
+                <div>Time: <span id="dijkstra-comp-time">0 ms</span></div>
+                <div>Visited: <span id="dijkstra-comp-visited">0</span></div>
+                <div>Cost: <span id="dijkstra-comp-cost">0</span></div>
+              </div>
+            </div>
+
+            <!-- Grid 3 (BFS) -->
+            <div class="mini-grid-container glass-card" id="comp-card-bfs">
+              <div class="mini-grid-header">
+                <span>Breadth-First Search (BFS)</span>
+                <span class="mini-grid-status" id="bfs-comp-status">Idle</span>
+              </div>
+              <div class="mini-grid-border">
+                <div id="comp-grid-bfs" class="mini-grid"></div>
+              </div>
+              <div class="mini-grid-telemetry">
+                <div>Time: <span id="bfs-comp-time">0 ms</span></div>
+                <div>Visited: <span id="bfs-comp-visited">0</span></div>
+                <div>Cost: <span id="bfs-comp-cost">0</span></div>
+              </div>
+            </div>
+
+            <!-- Grid 4 (DFS) -->
+            <div class="mini-grid-container glass-card" id="comp-card-dfs">
+              <div class="mini-grid-header">
+                <span>Depth-First Search (DFS)</span>
+                <span class="mini-grid-status" id="dfs-comp-status">Idle</span>
+              </div>
+              <div class="mini-grid-border">
+                <div id="comp-grid-dfs" class="mini-grid"></div>
+              </div>
+              <div class="mini-grid-telemetry">
+                <div>Time: <span id="dfs-comp-time">0 ms</span></div>
+                <div>Visited: <span id="dfs-comp-visited">0</span></div>
+                <div>Cost: <span id="dfs-comp-cost">0</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPARISON RESULTS MATRIX -->
+          <div id="comparison-report" class="glass-card comparison-report-card">
+            <h3>NEXUS NAV-METRICS REPORT</h3>
+            <div class="report-table-wrapper">
+              <table class="report-table">
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>Time (ms)</th>
+                    <th>Nodes Explored</th>
+                    <th>Path Cost</th>
+                    <th>Path Length</th>
+                    <th>Result Rank</th>
+                  </tr>
+                </thead>
+                <tbody id="report-table-body">
+                  <tr>
+                    <td colspan="6" class="text-center">Run the comparison simulation to analyze metrics.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TELEMETRY COCKPIT & INFO (BOTTOM PANEL) -->
+        <footer class="hud-footer glass-card">
+          <div class="telemetry-panel">
+            <div class="telemetry-group">
+              <span class="telemetry-title">TARGET POSITION</span>
+              <span id="tel-target-pos" class="telemetry-value">-- : --</span>
+            </div>
+            <div class="telemetry-group border-right">
+              <span class="telemetry-title">BOT CURRENT POS</span>
+              <span id="tel-bot-pos" class="telemetry-value">-- : --</span>
+            </div>
+            <div class="telemetry-group">
+              <span class="telemetry-title">NODES EXPLORED</span>
+              <span id="tel-nodes-visited" class="telemetry-value">0</span>
+            </div>
+            <div class="telemetry-group">
+              <span class="telemetry-title">SHORTEST DISTANCE</span>
+              <span id="tel-path-length" class="telemetry-value">0</span>
+            </div>
+            <div class="telemetry-group">
+              <span class="telemetry-title">PATH ROUTE COST</span>
+              <span id="tel-path-cost" class="telemetry-value">0</span>
+            </div>
+            <div class="telemetry-group">
+              <span class="telemetry-title">COMPUTATION TIME</span>
+              <span id="tel-execution-time" class="telemetry-value">0.0 ms</span>
+            </div>
+            <div class="telemetry-group border-left">
+              <span class="telemetry-title">EST MEMORY</span>
+              <span id="tel-memory" class="telemetry-value">0.0 KB</span>
+            </div>
+          </div>
+
+          <!-- INFO DESK & COMPLEXITY HUD -->
+          <div class="algo-bio-section">
+            <div class="bio-card">
+              <h4 id="bio-algo-name">A* Search Algorithm</h4>
+              <p id="bio-algo-desc">A* is an informed search algorithm that solves the shortest path problem on weighted graphs. It uses a heuristic to guide its path towards the destination, balancing distance traveled (g) and estimated distance to target (h).</p>
+            </div>
+            <div class="complexity-card">
+              <div class="complexity-item">
+                <span class="complexity-label">TIME COMPLEXITY</span>
+                <span id="tel-time-complexity" class="complexity-val">O((V + E) log V)</span>
+              </div>
+              <div class="complexity-item">
+                <span class="complexity-label">SPACE COMPLEXITY</span>
+                <span id="tel-space-complexity" class="complexity-val">O(V)</span>
+              </div>
+              <div class="complexity-item">
+                <span class="complexity-label">REAL-WORLD SYSTEM</span>
+                <span id="tel-real-world" class="complexity-val">Autonomous Rovers, GPS Systems</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- HELP & HELPERS MODAL Overlay -->
+  <div id="help-modal" class="modal-overlay">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h2>MISSION PROFILE & DOCUMENTATION</h2>
+        <button id="modal-close-btn" class="btn-modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <section class="modal-section">
+          <h3>CELL TYPES Legend</h3>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="legend-color start"></span> <span>Base Station (Start)</span></div>
+            <div class="legend-item"><span class="legend-color target"></span> <span>Target (Goal)</span></div>
+            <div class="legend-item"><span class="legend-color wall"></span> <span>Obstacle (Rock/Wall)</span></div>
+            <div class="legend-item"><span class="legend-color weight-rock"></span> <span>Rock (Cost: 2)</span></div>
+            <div class="legend-item"><span class="legend-color weight-mountain"></span> <span>Mountain (Cost: 5)</span></div>
+            <div class="legend-item"><span class="legend-color weight-lava"></span> <span>Lava (Cost: 15)</span></div>
+            <div class="legend-item"><span class="legend-color portal"></span> <span>Warp Portal (In/Out pair)</span></div>
+            <div class="legend-item"><span class="legend-color blackhole"></span> <span>Black Hole (Adjacency Disruptor)</span></div>
+            <div class="legend-item"><span class="legend-color visited"></span> <span>Visited Wavefront</span></div>
+            <div class="legend-item"><span class="legend-color path"></span> <span>Shortest Path (Glowing Trail)</span></div>
+          </div>
+        </section>
+
+        <section class="modal-section">
+          <h3>KEYBOARD SHORTCUTS</h3>
+          <table class="shortcuts-table">
+            <tr>
+              <td><kbd>Spacebar</kbd></td>
+              <td>Toggle Play / Pause simulation</td>
+            </tr>
+            <tr>
+              <td><kbd>S</kbd></td>
+              <td>Step single tick forward (when paused)</td>
+            </tr>
+            <tr>
+              <td><kbd>Esc</kbd></td>
+              <td>Clear visual path paths and reset</td>
+            </tr>
+            <tr>
+              <td><kbd>C</kbd></td>
+              <td>Clear entire grid (obstacles, weights)</td>
+            </tr>
+            <tr>
+              <td><kbd>G</kbd></td>
+              <td>Generate random terrain world</td>
+            </tr>
+            <tr>
+              <td><kbd>U</kbd></td>
+              <td>Undo last paint stroke</td>
+            </tr>
+            <tr>
+              <td><kbd>V</kbd></td>
+              <td>Export current grid state screenshot</td>
+            </tr>
+            <tr>
+              <td><kbd>L</kbd></td>
+              <td>Load grid state from memory</td>
+            </tr>
+            <tr>
+              <td><kbd>K</kbd></td>
+              <td>Save current grid state to memory</td>
+            </tr>
+          </table>
+        </section>
+
+        <section class="modal-section">
+          <h3>UTILITIES & CONFIG</h3>
+          <div class="modal-utilities-actions">
+            <button id="save-grid-btn" class="btn btn-secondary-outline">Save Grid State</button>
+            <button id="load-grid-btn" class="btn btn-secondary-outline">Load Saved Grid</button>
+            <button id="export-img-btn" class="btn btn-secondary-outline">Export Image PNG</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Banner -->
+  <div id="notification-banner" class="notification-toast"></div>
+
+  <!-- Main scripts (Consolidated Structure) -->
+  <script src="algorithms.js"></script>
+  <script src="ui.js"></script>
+  <script src="utils.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
