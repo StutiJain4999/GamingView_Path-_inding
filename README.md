@@ -11,7 +11,7 @@ A premium fantasy-strategy RPG pathfinding visualizer. It reimagines classical g
 
 ## 🎮 Live Demonstration
 
-👉 **[Launch Pathfinder X Adventure Edition](https://StutiJain4999.github.io/GamingView_Path-_inding)**
+👉 **[Launch Pathfinder X Adventure Edition (Vercel Live Demo)](https://pathfinder-x-adventure.vercel.app)**
 
 ---
 
