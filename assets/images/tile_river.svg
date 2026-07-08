@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Blue base water -->
+  <rect width="32" height="32" fill="#142850"/>
+  
+  <!-- Wave ripples -->
+  <path d="M-4 8Q6 12 16 8T36 8" fill="none" stroke="#007cc7" stroke-width="1.8"/>
+  <path d="M-4 24Q6 28 16 24T36 24" fill="none" stroke="#007cc7" stroke-width="1.8"/>
+  
+  <!-- Highlights -->
+  <path d="M4 6Q10 9 16 6" fill="none" stroke="#48cae4" stroke-width="1" opacity="0.65"/>
+  <path d="M14 22Q20 25 26 22" fill="none" stroke="#48cae4" stroke-width="1" opacity="0.65"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#1c1917"/>
+  <!-- Lava veins -->
+  <path d="M4 0l6 12-4 8 8 12" stroke="#dc2626" stroke-width="1.8" fill="none"/>
+  <path d="M32 4l-12 8 4 6-10 14" stroke="#ea580c" stroke-width="1.2" fill="none"/>
+  <path d="M0 26h14l4-4 14 4" stroke="#dc2626" stroke-width="1.5" fill="none"/>
+  <!-- Hot sparkles -->
+  <circle cx="16" cy="18" r="1" fill="#facc15"/>
+  <circle cx="28" cy="8" r="1.2" fill="#facc15"/>
+</svg>

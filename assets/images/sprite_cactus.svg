@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Drop Shadow -->
+  <ellipse cx="16" cy="28" rx="8" ry="3" fill="#000" opacity="0.3"/>
+  <!-- Main stem -->
+  <rect x="13" y="6" width="6" height="22" rx="3" fill="#15803d" stroke="#166534" stroke-width="1.5"/>
+  <!-- Left arm -->
+  <path d="M13 18h-4v-6c0-1.1.9-2 2-2h1" stroke="#166534" stroke-width="1.5" fill="none"/>
+  <rect x="8" y="10" width="3" height="8" rx="1.5" fill="#15803d"/>
+  <!-- Right arm -->
+  <path d="M19 15h4v-5c0-1.1-.9-2-2-2h-1" stroke="#166534" stroke-width="1.5" fill="none"/>
+  <rect x="21" y="8" width="3" height="7" rx="1.5" fill="#15803d"/>
+  <!-- Highlights and ribs -->
+  <line x1="16" y1="8" x2="16" y2="26" stroke="#4ade80" stroke-width="1" opacity="0.5"/>
+  <!-- Thorns -->
+  <line x1="6" y1="12" x2="8" y2="12" stroke="#fef08a" stroke-width="1"/>
+  <line x1="25" y1="10" x2="23" y2="10" stroke="#fef08a" stroke-width="1"/>
+  <line x1="11" y1="20" x2="13" y2="20" stroke="#fef08a" stroke-width="1"/>
+  <line x1="19" y1="22" x2="21" y2="22" stroke="#fef08a" stroke-width="1"/>
+</svg>

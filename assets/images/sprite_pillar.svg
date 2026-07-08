@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Drop Shadow -->
+  <ellipse cx="16" cy="28" rx="9" ry="3.5" fill="#000" opacity="0.4"/>
+  <!-- Pillar base -->
+  <rect x="7" y="22" width="18" height="6" fill="#94a3b8" stroke="#475569" stroke-width="1.5" rx="1"/>
+  <rect x="9" y="19" width="14" height="3" fill="#cbd5e1"/>
+  <!-- Fluted shaft -->
+  <rect x="10" y="4" width="12" height="15" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <!-- Shaft cracks & shading -->
+  <path d="M12 4v15M16 4v15M20 4v15" stroke="#94a3b8" stroke-width="1"/>
+  <path d="M10 8h3l-2 3M22 14h-3l2 2" stroke="#475569" stroke-width="1.2" fill="none"/>
+  <!-- Moss growth -->
+  <ellipse cx="10" cy="19" rx="3" ry="1.5" fill="#15803d"/>
+  <ellipse cx="22" cy="22" rx="4" ry="2" fill="#166534"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#090d16"/>
+  <!-- Hex pavers -->
+  <polygon points="16,1 31,8 31,24 16,31 1,24 1,8" stroke="#1e293b" stroke-width="1.5" fill="#111827"/>
+  <!-- Runic engraving glyph -->
+  <path d="M12 12h8M16 8v16M12 16l8-4M12 12l8 8" stroke="#a78bfa" stroke-width="1" fill="none" opacity="0.65"/>
+</svg>

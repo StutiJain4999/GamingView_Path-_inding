@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Drop Shadow -->
+  <ellipse cx="16" cy="27" rx="8" ry="3.5" fill="#000" opacity="0.65"/>
+  <!-- Base support bracket -->
+  <rect x="7" y="22" width="18" height="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" rx="1"/>
+  <!-- Bolts -->
+  <circle cx="10" cy="25" r="0.8" fill="#94a3b8"/>
+  <circle cx="22" cy="25" r="0.8" fill="#94a3b8"/>
+  <!-- Steel beam shaft -->
+  <rect x="10" y="4" width="12" height="18" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+  <!-- Hazard warning yellow stripes -->
+  <polygon points="10,6 15,6 10,11" fill="#eab308"/>
+  <polygon points="10,12 17,6 22,6 10,18" fill="#eab308"/>
+  <polygon points="15,22 22,15 22,22" fill="#eab308"/>
+  <!-- Rivets and structure -->
+  <line x1="16" y1="4" x2="16" y2="22" stroke="#0f172a" stroke-width="1"/>
+</svg>

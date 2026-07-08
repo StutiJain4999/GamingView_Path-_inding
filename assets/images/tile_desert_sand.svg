@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#eab308"/>
+  <!-- Sand ripples -->
+  <path d="M4 8c8 2 12-2 20 0s4 2 8 0" stroke="#ca8a04" stroke-width="1.5" fill="none"/>
+  <path d="M0 24c6-2 14 2 22 0s8-2 10 0" stroke="#ca8a04" stroke-width="1.5" fill="none"/>
+  <circle cx="8" cy="14" r="1" fill="#ca8a04" opacity="0.6"/>
+  <circle cx="26" cy="18" r="1" fill="#ca8a04" opacity="0.6"/>
+</svg>

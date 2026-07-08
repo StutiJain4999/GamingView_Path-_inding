@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Ground shadow -->
+  <ellipse cx="32" cy="52" rx="20" ry="6" fill="#000" opacity="0.35"/>
+  
+  <!-- Main rock structure -->
+  <path d="M12 48C10 32 18 12 36 12C48 12 53 30 52 48Z" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
+  
+  <!-- Shaded facets -->
+  <path d="M36 12C44 12 52 26 52 48L32 48Z" fill="#374151"/>
+  <path d="M12 48C15 35 24 20 32 20L32 48Z" fill="#6b7280"/>
+  <path d="M32 20C35 20 36 12 36 12L32 48Z" fill="#9ca3af"/>
+  
+  <!-- Rock crevices -->
+  <path d="M26 24L22 34L24 42" stroke="#111827" stroke-width="1.5" fill="none"/>
+  <path d="M38 18L42 26" stroke="#111827" stroke-width="1.5" fill="none"/>
+</svg>

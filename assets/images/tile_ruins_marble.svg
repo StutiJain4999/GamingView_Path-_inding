@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#0f172a"/>
+  <!-- Marble slate -->
+  <rect x="1" y="1" width="30" height="30" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <!-- Gold veins -->
+  <path d="M4 4l6 8 8-2 6 8" stroke="#fbbf24" stroke-width="1" fill="none" opacity="0.65"/>
+  <path d="M28 28l-8-6-4 4-8-8" stroke="#fbbf24" stroke-width="0.8" fill="none" opacity="0.5"/>
+</svg>

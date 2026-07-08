@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="crystal-radial-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Glow effect -->
+  <circle cx="32" cy="26" r="28" fill="url(#crystal-radial-glow)"/>
+
+  <!-- Shadow -->
+  <ellipse cx="32" cy="54" rx="16" ry="4" fill="#000" opacity="0.4"/>
+
+  <!-- Pedestal base -->
+  <polygon points="20,44 44,44 48,54 16,54" fill="#4b5563" stroke="#1f2937" stroke-width="2"/>
+  <polygon points="24,40 40,40 44,44 20,44" fill="#6b7280" stroke="#1f2937" stroke-width="1.5"/>
+
+  <!-- Rune glyphs -->
+  <path d="M26 48L28 50L30 48" stroke="#60a5fa" stroke-width="1" fill="none"/>
+  <path d="M34 50L38 48" stroke="#60a5fa" stroke-width="1" fill="none"/>
+
+  <!-- Central crystal -->
+  <polygon points="32,4 40,24 32,38 24,24" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+  <polygon points="32,4 36,24 32,38 28,24" fill="#60a5fa"/>
+</svg>

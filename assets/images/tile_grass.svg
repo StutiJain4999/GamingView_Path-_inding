@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Dark grassy base -->
+  <rect width="32" height="32" fill="#2e4723"/>
+  
+  <!-- Subtle organic checkering -->
+  <rect x="0" y="0" width="16" height="16" fill="#2c4221"/>
+  <rect x="16" y="16" width="16" height="16" fill="#2c4221"/>
+
+  <!-- Grass tufts -->
+  <path d="M4 10v-3h1v3zm1 0V5h1v5zm1 0v-2h1v2z" fill="#3d5a2f"/>
+  <path d="M22 26v-3h1v3zm1 0v-5h1v5zm1 0v-2h1v2z" fill="#3d5a2f"/>
+  <path d="M12 18v-2h1v2zm1 0v-3h1v3z" fill="#4d723b"/>
+  
+  <!-- Flower specs -->
+  <circle cx="28" cy="8" r="1" fill="#fef08a"/>
+  <circle cx="8" cy="22" r="1.2" fill="#fca5a5"/>
+</svg>

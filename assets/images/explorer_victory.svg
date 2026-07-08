@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    @keyframes victory-jump {
+      0% { transform: translateY(0) scaleY(0.9); }
+      50% { transform: translateY(-7px) scaleY(1.15); }
+      100% { transform: translateY(0) scaleY(0.9); }
+    }
+    @keyframes arms-waving {
+      0% { transform: rotate(-15deg); }
+      100% { transform: rotate(25deg); }
+    }
+    .char-group {
+      animation: victory-jump 0.32s ease-out infinite alternate;
+      transform-origin: bottom center;
+    }
+    .arm-left {
+      animation: arms-waving 0.15s ease-in-out infinite alternate;
+      transform-origin: top left;
+    }
+    .arm-right {
+      animation: arms-waving 0.15s ease-in-out infinite alternate-reverse;
+      transform-origin: top right;
+    }
+  </style>
+  <!-- Shadow -->
+  <ellipse cx="16" cy="30" rx="8" ry="1.8" fill="#000" opacity="0.3"/>
+
+  <!-- Character Group -->
+  <g class="char-group">
+    <!-- Legs -->
+    <rect x="11" y="23" width="3" height="7" fill="#2e7d32"/>
+    <rect x="10" y="28" width="4" height="2" fill="#3e2723" rx="0.5"/>
+    <rect x="18" y="23" width="3" height="7" fill="#2e7d32"/>
+    <rect x="18" y="28" width="4" height="2" fill="#3e2723" rx="0.5"/>
+
+    <!-- Torso -->
+    <rect x="10" y="11" width="12" height="13" fill="#2e7d32" rx="1.5"/>
+    <!-- Belt -->
+    <rect x="10" y="20" width="12" height="2" fill="#3e2723"/>
+    <rect x="15" y="19.5" width="2" height="3" fill="#fbbf24"/>
+
+    <!-- Arm left (Waving) -->
+    <g class="arm-left">
+      <rect x="7" y="6" width="3" height="8" fill="#ffdbac" rx="0.5"/>
+      <path d="M5 6h7v-3h-7z" fill="#cbd5e1"/>
+    </g>
+    <!-- Arm right (Waving) -->
+    <g class="arm-right">
+      <rect x="22" y="6" width="3" height="8" fill="#ffdbac" rx="0.5"/>
+    </g>
+
+    <!-- Head -->
+    <rect x="11" y="4" width="10" height="8" fill="#ffdbac" rx="1.2"/>
+    <path d="M10 4c2-2 10-2 12 0v3.5h-12z" fill="#5c3a21"/>
+    <!-- Eyes -->
+    <circle cx="14" cy="7.5" r="0.8" fill="#000"/>
+    <circle cx="18" cy="7.5" r="0.8" fill="#000"/>
+  </g>
+</svg>

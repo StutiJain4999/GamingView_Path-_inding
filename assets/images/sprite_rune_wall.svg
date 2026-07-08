@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Drop Shadow -->
+  <ellipse cx="16" cy="27" rx="8" ry="3" fill="#000" opacity="0.6"/>
+  <!-- Stone Monolith -->
+  <rect x="9" y="4" width="14" height="23" rx="2" fill="#334155" stroke="#1e293b" stroke-width="1.8"/>
+  <!-- Highlights & Cracks -->
+  <path d="M9 10h4L11 14M23 18l-3-2" stroke="#1e293b" stroke-width="1.2" fill="none"/>
+  <!-- Glowing magical runes -->
+  <path d="M16 8v12M13 11h6M13 16h6" stroke="#22d3ee" stroke-width="1.5" fill="none" opacity="0.9" filter="drop-shadow(0 0 3px #22d3ee)"/>
+  <circle cx="16" cy="23" r="1.5" fill="#22d3ee" filter="drop-shadow(0 0 2px #22d3ee)"/>
+</svg>

@@ -1,123 +1,121 @@
-# Pathfinder X – Mission Nexus
+# ⚔️ Pathfinder X: Adventure Edition
 
-A modern, futuristic Path Finding Visualizer built using HTML, CSS, and JavaScript that demonstrates classical graph algorithms through beautiful real-time animations.
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](#)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](#)
+[![JS Version](https://img.shields.io/badge/JavaScript-ES6-yellow.svg)](#)
+[![CSS Version](https://img.shields.io/badge/CSS-Vanilla-orange.svg)](#)
 
-Inspired by NASA Mission Control telemetry HUDs and styled with a glassmorphic cyberpunk theme, **Pathfinder X: Mission Nexus** simulates autonomous rovers navigating across hostile alien worlds. Draw custom barriers, paint weighted terrains (rocks, mountains, lava), establish warp portal links, and benchmark core search algorithms in real-time.
-
----
-
-## Features
-
-- **Interactive Grid**: Tap and drag to draw impassable walls, paint high-cost terrains, drag start/end stations, place paired warp portals, or trigger gravitational black holes.
-- **BFS (Breadth-First Search)**: Visualized as concentric wavefront expansions.
-- **DFS (Depth-First Search)**: Visualized as deep, single-branch probes.
-- **Dijkstra Algorithm**: Visualized as systematic, cost-sensitive radial scans.
-- **A\* Search**: Goal-oriented expansions using heuristics (Manhattan, Euclidean, Chebyshev, Octile).
-- **Bellman-Ford**: Step-by-step edge relaxation scans that display passes.
-- **Multiple Planet Themes**: Select Mars (canyons), Moon (craters), Alien (spores), Frozen (glaciers), Volcanic (lava lakes), Cyber City (block grids), Space Station, or Forest Planet.
-- **Dynamic Obstacles**: Procedural terrain generation combining Cellular Automata cavern growth and Recursive Division grid splits.
-- **Real-Time Statistics**: Mission control telemetry readout displaying coordinates, nodes explored, time elapsed, path cost, and estimated memory usage.
-- **Responsive UI**: Responsive dashboard layout that adapts cleanly to multiple screen sizes.
-- **Glassmorphism Dashboard**: backdrop filters, glowing states, neon borders, and custom buttons.
-- **Dark Theme**: NASA cockpit darkness with light theme toggles.
-- **Beautiful Animations**: Sequential sweeping shortest-path sweeps, floating canvas stars/spores, and coordinate pulse waves.
+A premium fantasy-strategy RPG pathfinding visualizer. It reimagines classical graph-search algorithms (like A* and Dijkstra) as hero quests across hostile fantasy biomes. Built entirely from scratch using HTML5, Vanilla CSS, and modern JavaScript, it delivers a high-fidelity strategy game experience with 2.5D overlapping environment graphics, character animation rigs, audio synthesizers, and real-time telemetry HUD panels.
 
 ---
 
-## Algorithms Used
+## 🎮 Live Demonstration
 
-- **Breadth-First Search (BFS)**: Level-order grid traversal; guarantees shortest path on unweighted grids.
-- **Depth-First Search (DFS)**: Deep branch probe; traverses paths to exhaustion.
-- **Dijkstra Algorithm**: Single-source shortest path; scans weighted nodes radially by cost.
-- **A\* Search**: Heuristic-guided shortest path; optimizes expansions via estimated costs to destination.
-- **Bellman-Ford**: Relaxing all edges $V-1$ times; detects negative cycles (if any) and solves weighted shortest paths.
-- **Bidirectional BFS**: Executes dual BFS wavefronts concurrently from start and target to collide in the center.
-- **Prim's Algorithm**: MST spanning tree growth from a seed beacon node using cut edges.
-- **Kruskal's Algorithm**: MST spanning connections by sorting all global edge weights and merging trees.
+👉 **[Launch Pathfinder X Adventure Edition](https://StutiJain4999.github.io/GamingView_Path-_inding)**
 
 ---
 
-## Data Structures
+## 🌟 Core Features
 
-- **Graph**: Grid mapped adjacency links (supports standard 4-way shifts and portal teleports).
-- **Queue**: Backs BFS and Bidirectional BFS.
-- **Stack**: Backs DFS.
-- **Priority Queue**: Custom-built binary Min-Heap backing Dijkstra and A* to ensure optimal $O(E \log V)$ running times.
+- **Interactive Adventure Grid**: Click and drag to plant towering wall trees, place heavy boulder roadblocks, or paint lava canals.
+- **Drag-and-Drop Repositioning**: Reposition the **Start Crystal** and **Treasure Chest** by dragging them. Snaps to the grid with validation checks.
+- **8 Distinct Biomes**: Seamlessly swap environments, immediately changing ground textures, obstacles, ambient lighting filters, and floating particle effects.
+- **Backing Generator Model**: Integrates real graph generators from `algorithms.js` and updates the HUD instantly with execution metrics.
+- **MST Energy Beacons**: Animates Minimum Spanning Trees (MST) connecting randomly seeded beacons.
+- **Audio Synthesizer Engine**: Includes an interactive oscillator-driven sound engine generating procedural C-major scales.
+
+---
+
+## 🌍 The Biome System
+
+Each of the 8 selectable terrains implements its own color grading filter, custom background particles, and unique obstacles:
+
+| Biome | Ground Turf | Wall Obstacle | Weight Rock | Weight Water | Bridge Planks | Particles | Lighting Overlay |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **🌳 Forest** | Grass | Oak Trees | Boulders | Deep River | Wooden Bridge | Amber Embers | Soft Green Glow |
+| **🏜️ Scorched Desert** | Sand | Saguaro Cactus | Dry Rocks | Red Lava River | Wooden Bridge | Sandstorm Dust | Sepia Orange |
+| **🏰 Elven Ruins** | Marble Tiles | Broken Pillars | Magic Crystals | Deep River | Wooden Bridge | Teal Sparks | Mystical Cyan |
+| **👾 Mystic Swamp** | Purple Water | Giant Mushrooms | Dead Trees | Purple River | Wooden Bridge | Poison Spores | Deep Purple |
+| **❄️ Glacial Highlands** | Snow | Frozen Pines | Ice Rocks | Frozen River | Wooden Bridge | Falling Snow | Icy Blue |
+| **🔥 Burning Magma** | Obsidian | Volcano Cones | Volcanic Rocks | Molten Lava | Lava Bridge | Flame Ash | Crimson Red |
+| **🌌 Runestone Gates** | Stone Floor | Rune Monoliths | Ancient Pillars | Blue River | Wooden Bridge | Purple Glyphs | Dark Magic Blue |
+| **⛓️ Iron Pillars** | Steel Plates | Iron Pillars | Chains | Dark Liquid | Steel Bridge | Steam Mists | Warning Yellow |
+
+---
+
+## 🧠 Algorithms & Complexity
+
+| Algorithm | Type | Time Complexity | Space Complexity | Best Used For |
+| :--- | :--- | :--- | :--- | :--- |
+| **A\* Search** | Pathfinding | $O(E \log V)$ | $O(V)$ | Optimal heuristic-guided search |
+| **Dijkstra's** | Pathfinding | $O(E \log V)$ | $O(V)$ | Optimal weighted graph search |
+| **BFS** | Pathfinding | $O(V + E)$ | $O(V)$ | Shortest path on unweighted maps |
+| **DFS** | Pathfinding | $O(V + E)$ | $O(V)$ | Depth-first maze traversal |
+| **Bellman-Ford** | Pathfinding | $O(V \cdot E)$ | $O(V)$ | Graphs with negative weights |
+| **Bidirectional BFS** | Pathfinding | $O(b^{d/2})$ | $O(b^{d/2})$ | Dual wavefront fast collision |
+| **Prim's MST** | Spanning Tree | $O(E \log V)$ | $O(V)$ | Growing MST from a single seed beacon |
+| **Kruskal's MST** | Spanning Tree | $O(E \log V)$ | $O(V)$ | Connecting disjoint nodes globally |
+
+---
+
+## 🛠️ Tech Stack & Data Structures
+
+- **HTML5 & CSS3**: Core layout panels, folded ribbons, responsive grids, and keyframe animations.
+- **JavaScript (ES6)**: State engines, custom Min-Heaps, and Union-Find disjoint-sets.
+- **PriorityQueue (Min-Heap)**: Backs A* and Dijkstra for logarithmic priority operations.
 - **Union-Find (Disjoint-Set)**: Custom class featuring path compression and rank union, backing Kruskal's MST.
-- **Arrays & Hash Maps**: Stores node grids, parent backtracks, coordinate readouts, and state logs.
 
 ---
 
-## Tech Stack
-
-- **HTML5**: Structured HUD components, dashboard controls, and modal documentation sheets.
-- **CSS3**: Core styling system containing themes variables, layout grids, scrollbars, and keyframe glows.
-- **JavaScript (ES6)**: Clean, modular architecture implementing algorithms, paint brushes, and ticking engines from scratch.
-
----
-
-## Folder Structure
+## 📂 Folder Structure
 
 ```
-Path-Finding-Visualizer
+GamingView_Path-_inding
 │
-├── index.html                   # Main cockpit layout structure
-├── style.css                    # Glassmorphism dashboard styles and themes
-├── script.js                    # Node/Grid state engine & CA terrain generator
-├── algorithms.js                # Custom Data Structures (Min-Heap, Union-Find) and search generators
-├── ui.js                        # Telemetry updating & canvas floating particles drift
-├── utils.js                     # LocalStorage grid saves, hotkeys, and PNG screenshot rasterizer
-├── assets/                      # Repository media folder
-│   ├── images/                  # Screen captures and assets
+├── index.html                   # Main strategic game HUD layout
+├── style.css                    # RPG panel system, gold frame variables, and 2.5D cells
+├── script.js                    # Grid node state machine, animations, and telemetry
+├── ui.js                        # Synthesizer audio and spore particle loop
+├── algorithms.js                # Core pathfinding search generators (bfs, dfs, astar, prim)
+├── utils.js                     # Binary Heap structures and Union-Find data helpers
+├── assets/                      # Repository assets
+│   ├── images/                  # 28 Premium vector SVG tiles and sprites
 │   └── icons/                   # Custom system icons
-├── README.md                    # Project documentation
-├── LICENSE                      # MIT Open Source License
-└── .gitignore                   # Version control exclusions
+├── README.md                    # Premium documentation
+├── LICENSE                      # Open source license
+└── .gitignore                   # Version control exclusion file
 ```
 
 ---
 
-## Screenshots
+## 🚀 Installation & Local Execution
 
-*Screenshots will be visible here once uploaded to the assets folder.*
-
-![Pathfinder X Dashboard](assets/images/dashboard_preview.png)
-
----
-
-## Installation
-
-1.  **Clone the repository**:
+1.  **Clone the Repository**:
     ```bash
-    git clone https://github.com/StutiJain4999/Path-Finding-Visualizer.git
-    cd Path-Finding-Visualizer
+    git clone https://github.com/StutiJain4999/GamingView_Path-_inding.git
+    cd GamingView_Path-_inding
     ```
-2.  **Launch the application**:
-    - Open `index.html` directly in any web browser.
-    - **OR** run the project using the **Live Server** extension in VS Code.
-    - **OR** serve it using a simple HTTP utility:
-      ```bash
-      npx http-server ./
-      ```
+2.  **Serve Locally**:
+    Run a simple local HTTP utility to prevent local browser file-sharing CORS restrictions on SVG assets:
+    ```bash
+    npx http-server ./
+    ```
+3.  **Open in Browser**:
+    Navigate to `http://127.0.0.1:8080` in your web browser.
 
 ---
 
-## Future Improvements
+## 🎮 Interface Controls
 
-- **Maze Generation**: Add more complex maze generation techniques (e.g., randomized depth-first search, Wilson's algorithm).
-- **Algorithm Race**: Run algorithms side-by-side on the main screen to compete in real-time.
-- **AI Path Recommendation**: Use lightweight neural networks to suggest optimal routes under dynamic hazards.
-- **Save & Load Maps**: Export custom maps as file files to share with others.
-- **Performance Analytics**: Generate detailed line charts graphing nodes expanded vs. time elapsed.
-
----
-
-## Resume Description
-
-Developed a futuristic Path Finding Visualizer implementing multiple graph algorithms including BFS, DFS, Dijkstra, A*, and Bellman-Ford with real-time visualization, an interactive mission control dashboard, and a responsive modern UI.
+- **Start Camp (📍 Place Start)**: Drag and drop the Blue Crystal to change the hero starting position.
+- **Target Chest (🏆 Place End)**: Drag and drop the Treasure Chest to relocate the target destination.
+- **Draw Obstacles**: Click and drag on empty tiles to plant wall trees. Repeating the drag upgrades the tile to a boulder roadblock.
+- **Clear Board**: Press **RESET** to clear all paths, coordinates, and obstacles.
+- **Clear Path**: Press **CLEAR** to clean search footprints and return the character to the start site.
+- **Terrain Type**: Select your biome environment from the dropdown.
 
 ---
 
-## License
+## 📜 License
 
 Distributed under the [MIT License](LICENSE).

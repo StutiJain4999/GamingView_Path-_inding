@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Shadow -->
+  <ellipse cx="16" cy="27" rx="10" ry="3.5" fill="#000" opacity="0.5"/>
+  <!-- Volcano cone -->
+  <polygon points="16,6 4,28 28,28" fill="#44403c" stroke="#292524" stroke-width="1.5"/>
+  <!-- Lava flows -->
+  <polygon points="16,6 12,18 16,14 20,18" fill="#dc2626"/>
+  <path d="M12 18l-3 6M20 18l3 4" stroke="#ea580c" stroke-width="1.5"/>
+  <!-- Glowing crater cap -->
+  <ellipse cx="16" cy="6" rx="3.5" ry="1.2" fill="#facc15"/>
+</svg>
